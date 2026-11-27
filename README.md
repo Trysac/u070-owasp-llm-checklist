@@ -1,7 +1,6 @@
 # owasp-llm-checklist
 
-[![PyPI version](https://img.shields.io/pypi/v/trysac-owasp-llm-checklist)](https://pypi.org/project/trysac-owasp-llm-checklist/)
-[![License: MIT](https://img.shields.io/pypi/l/trysac-owasp-llm-checklist)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![CI](https://github.com/Trysac/u070-owasp-llm-checklist/actions/workflows/ci.yml/badge.svg)](https://github.com/Trysac/u070-owasp-llm-checklist/actions/workflows/ci.yml)
 
 Static checklist for the OWASP Top 10 for LLM Applications 2025 over a repository: ten static pattern hints plus ten questions answered by a human, rendered as Markdown or JSON.
@@ -12,10 +11,12 @@ Teams shipping LLM features rarely review them against the OWASP Top 10 for LLM 
 
 ## Install
 
+Not published to PyPI yet. Install it from GitHub:
+
 ```sh
-pip install trysac-owasp-llm-checklist
+pip install "git+https://github.com/Trysac/u070-owasp-llm-checklist"
 # or
-uv add trysac-owasp-llm-checklist
+uv add "git+https://github.com/Trysac/u070-owasp-llm-checklist"
 ```
 
 Requires Python 3.10 or newer. No runtime dependencies.
