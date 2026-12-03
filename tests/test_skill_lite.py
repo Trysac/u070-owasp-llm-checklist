@@ -20,7 +20,7 @@ SAMPLE = "\n".join(
         "subprocess.run(cmd, shell=True)",
         'prompt = f"Answer {user_input}"',
         "key = 'sk-ant-' + 'x'",
-        "key = 'sk-" + "a1b2c3d4e5f6g7h8i9j0k1" + "'",
+        "key = 'sk-test-FAKE-0000000000000000'",  # obvious fake key, not a credential
         "client.messages.create(model='m')",
         "client.messages.create(model='m', max_tokens=5)",
         "x = torch.load(path)",
@@ -86,7 +86,7 @@ def test_skill_script_masks_secrets_and_renders_markdown(tmp_path: Path) -> None
         check=True,
     )
     assert out.stdout.startswith("Findings are hints, not proof.")
-    assert "a1b2c3d4e5f6g7h8i9j0k1" not in out.stdout
+    assert "0000000000000000" not in out.stdout
     assert "## LLM10:2025" in out.stdout
 
 
