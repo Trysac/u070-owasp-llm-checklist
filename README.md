@@ -53,6 +53,12 @@ python -m owasp_llm_checklist scan <root> [--answers FILE] [--format markdown|js
 
 Limits: pattern matching uses the first 4096 characters of each line; files over `max_file_bytes` (default 1,000,000), binary files and unreadable files are skipped and counted; excerpts are cut to 120 characters and secrets are masked.
 
+## Agent skill
+
+`skill/owasp-llm-checklist/` is an Agent Skill (`SKILL.md`) for Claude Code, Codex and Cursor. It lets a coding agent run the same ten pattern hints and answer the ten review questions over your own code, then write a report. It works on its own: the folder holds the instructions, the reference tables and a standard-library script (`scripts/scan.py`, Python 3.10 or newer, no network access); the package does not need to be installed.
+
+To use it, copy the folder into your agent's skills directory (for example `.claude/skills/`) and ask the agent for an OWASP LLM review. Scope: Python, TypeScript and JavaScript line patterns plus a manual review of the questions; findings are hints, not proof.
+
 ## Why not semgrep or bandit
 
 Semgrep and bandit are general static analysers and are not mapped to the OWASP Top 10 for LLM Applications. This package covers only the risks listed above and records a human answer for each risk.
